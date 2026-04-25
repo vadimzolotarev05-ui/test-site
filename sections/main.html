@@ -1,0 +1,20 @@
+﻿<section id="main" class="section active">
+  <div class="hero">
+    <h2>Добро пожаловать в мир робототехники!</h2>
+    <div class="hero-img-wrap" style="cursor:default;">
+      <img src="wedo-logo.png.webp" alt="LEGO WeDo 2.0" style="max-height:300px;object-fit:contain;background:#fff;padding:20px;">
+    </div>
+    <div class="features">
+      <div class="feat" onclick="show('r1')" title="Перейти к учебному пособию"><div class="icon">📘</div><h3>8 разделов</h3><p>Теория от основ до проектов</p></div>
+      <div class="feat" onclick="show('p1')" title="Перейти к практикуму"><div class="icon">🛠️</div><h3>8 заданий</h3><p>Практикум с пошаговыми подсказками</p></div>
+      <div class="feat" onclick="show('t1')" title="Перейти к тестам"><div class="icon">📝</div><h3>8 тестов</h3><p>Проверь знания с разбором ошибок</p></div>
+      <div class="feat" onclick="show('gloss')" title="Открыть глоссарий"><div class="icon">📚</div><h3>Глоссарий</h3><p>50+ терминов по робототехнике</p></div>
+    </div>
+    <div class="progress-tracker">
+      <h4>📊 Мой прогресс <span id="progressCount" style="font-weight:400;font-size:.85rem;color:var(--muted)"></span></h4>
+      <div class="progress-steps" id="progressSteps"></div>
+      <button class="btn secondary" onclick="resetProgress()" style="margin-top:12px;font-size:.78rem;padding:5px 14px;">🔄 Сбросить прогресс</button>
+    </div>
+    <button class="btn" onclick="show('r1')" style="margin-top:10px">🚀 Начать обучение</button>
+  </div>
+</section>

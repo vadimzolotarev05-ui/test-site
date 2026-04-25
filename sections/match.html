@@ -1,0 +1,20 @@
+﻿<section id="match" class="section">
+  <h2 class="section-title">🔗 Соедини термин с определением</h2>
+  <p style="color:var(--muted);font-size:.9rem;margin-bottom:20px;">Кликните на термин слева, затем на подходящее определение справа. Соедините все пары и нажмите «Проверить».</p>
+  <div class="match-wrap" id="matchWrap">
+    <svg class="match-svg" id="matchSvg"></svg>
+    <div class="match-cols">
+      <div class="match-col" id="matchLeft"></div>
+      <div class="match-col" id="matchRight"></div>
+    </div>
+  </div>
+  <div class="match-actions">
+    <button class="btn" onclick="checkMatch()">✅ Проверить</button>
+    <button class="btn secondary" onclick="initMatch()">🔀 Перемешать</button>
+  </div>
+  <div class="match-result-msg" id="matchMsg"></div>
+
+  <div style="text-align:center;margin-top:20px;">
+    <button class="btn secondary" onclick="show('trainers')">← К тренажёрам</button>
+  </div>
+</section>

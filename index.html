@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEGO WeDo 2.0 | Электронный практикум</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div id="progress-bar"></div>
+
+<div class="top-controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" id="searchInput" placeholder="Поиск по практикуму...">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <button class="ctrl-btn" id="themeBtn">🌙 Тёмная</button>
+</div>
+<button id="scrollTopBtn" title="Наверх">↑</button>
+
+<div class="header">
+  <h1 onclick="show('main')"><span>🤖</span> LEGO WeDo 2.0</h1>
+  <p>Электронный практикум по робототехнике для начинающих</p>
+  <div style="margin-top:10px;display:flex;justify-content:center;">
+    <div class="session-timer">
+      <span class="dot" id="timerDot"></span>
+      Время занятия: <span id="timerDisplay">00:00</span>
+      <button class="timer-btn" id="timerPauseBtn" title="Пауза / Продолжить" onclick="toggleTimer()">⏸</button>
+      <button class="timer-btn" title="Сбросить время" onclick="resetTimer()">↺</button>
+    </div>
+  </div>
+</div>
+
+<nav id="mainNav">
+  <li><a href="#" onclick="show('main');return false;">🏠 Главная</a></li>
+  <li><a href="#" onclick="show('anno');return false;">📖 Аннотация</a></li>
+  <li>
+    <a href="#" onclick="show('r1');return false;">📘 Пособие ▾</a>
+    <ul class="dropdown">
+      <li><a href="#" onclick="show('r1');return false;">Раздел 1: Введение</a></li>
+      <li><a href="#" onclick="show('r2');return false;">Раздел 2: СмартХаб</a></li>
+      <li><a href="#" onclick="show('r3');return false;">Раздел 3: Моторы и датчики</a></li>
+      <li><a href="#" onclick="show('r4');return false;">Раздел 4: Передачи</a></li>
+      <li><a href="#" onclick="show('r5');return false;">Раздел 5: Программирование</a></li>
+      <li><a href="#" onclick="show('r6');return false;">Раздел 6: Алгоритмы</a></li>
+      <li><a href="#" onclick="show('r7');return false;">Раздел 7: Конструирование</a></li>
+      <li><a href="#" onclick="show('r8');return false;">Раздел 8: Итоговый проект</a></li>
+    </ul>
+  </li>
+  <li>
+    <a href="#" onclick="show('p1');return false;">🛠️ Практикум ▾</a>
+    <ul class="dropdown">
+      <li><a href="#" onclick="show('p1');return false;">Задание 1: Танцующий робот</a></li>
+      <li><a href="#" onclick="show('p2');return false;">Задание 2: Робот-тягач</a></li>
+      <li><a href="#" onclick="show('p3');return false;">Задание 3: Избегание препятствий</a></li>
+      <li><a href="#" onclick="show('p4');return false;">Задание 4: Следование по линии</a></li>
+      <li><a href="#" onclick="show('p5');return false;">Задание 5: Робот-луноход</a></li>
+      <li><a href="#" onclick="show('p6');return false;">Задание 6: Умная кормушка</a></li>
+      <li><a href="#" onclick="show('p7');return false;">Задание 7: Робот-художник</a></li>
+      <li><a href="#" onclick="show('p8');return false;">Задание 8: Конвейер</a></li>
+    </ul>
+  </li>
+  <li>
+    <a href="#" onclick="show('t1');return false;">📝 Тесты ▾</a>
+    <ul class="dropdown">
+      <li><a href="#" onclick="show('t1');return false;">Тест 1: Основы</a></li>
+      <li><a href="#" onclick="show('t2');return false;">Тест 2: Механика</a></li>
+      <li><a href="#" onclick="show('t3');return false;">Тест 3: Датчики</a></li>
+      <li><a href="#" onclick="show('t4');return false;">Тест 4: Программирование</a></li>
+      <li><a href="#" onclick="show('t5');return false;">Тест 5: Итоговый</a></li>
+      <li><a href="#" onclick="show('t6');return false;">Тест 6: Конструирование</a></li>
+      <li><a href="#" onclick="show('t7');return false;">Тест 7: Алгоритмы</a></li>
+      <li><a href="#" onclick="show('t8');return false;">Тест 8: Проектирование</a></li>
+    </ul>
+  </li>
+  <li><a href="#" onclick="show('gloss');return false;">📚 Глоссарий</a></li>
+  <li>
+    <a href="#" onclick="show('trainers');return false;">🎮 Тренажёры ▾</a>
+    <ul class="dropdown">
+      <li><a href="#" onclick="show('flash');return false;">🃏 Карточки-флэшкарты</a></li>
+      <li><a href="#" onclick="show('match');return false;">🔗 Соедини термин</a></li>
+      <li><a href="#" onclick="show('blitz');return false;">⚡ Викторина-блиц</a></li>
+      <li><a href="#" onclick="show('fillword');return false;">✏️ Вставь слово</a></li>
+      <li><a href="#" onclick="show('sorter');return false;">🔢 Расставь по порядку</a></li>
+      <li><a href="#" onclick="show('oddone');return false;">🔍 Найди лишнее</a></li>
+    </ul>
+  </li>
+  <li><a href="#" onclick="show('sources');return false;">📎 Источники</a></li>
+</nav>
+
+<div class="container" id="contentContainer">
+  <!-- Контент загружается динамически -->
+  <div style="text-align:center;padding:60px 20px;color:var(--muted);">
+    <div style="font-size:3rem;margin-bottom:20px;">⏳</div>
+    <p>Загрузка контента...</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>

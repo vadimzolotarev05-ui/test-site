@@ -1,0 +1,16 @@
+﻿<section id="p5" class="section">
+  <div class="prac-card">
+    <h2>🌙 Задание 5: Робот-луноход</h2>
+    <div class="goal">🎯 <strong>Цель:</strong> Собрать гусеничный робот и управлять им с помощью датчика наклона (жестами).</div>
+    <div class="prac-steps">
+      <div class="prac-step"><p>Соберите гусеничное шасси: два мотора на разные гусеницы (порты 1 и 2).</p></div>
+      <div class="prac-step"><p>Подключите датчик наклона к свободному порту.</p></div>
+      <div class="prac-step"><p>Создайте цикл «Навсегда». Добавьте условия: наклон = up → оба мотора вперёд.</p></div>
+      <div class="prac-step"><p>Наклон = down → оба мотора назад. Наклон = left → левый стоп, правый вперёд. Наклон = right → правый стоп, левый вперёд.</p></div>
+      <div class="prac-step"><p>Наклон = no_tilt → оба мотора стоп. Shake → звуковой сигнал. Протестируйте управление!</p></div>
+    </div>
+    <button class="btn secondary" onclick="toggleHint('h5')">💡 Показать подсказку</button>
+    <div class="hint-box" id="h5"><strong>Подсказка:</strong> Держите датчик наклона в руке как пульт. Для плавного управления используйте мощность 60–70%. Гусеничный робот хорошо преодолевает неровности — попробуйте трассу с препятствиями!</div>
+  </div>
+  <div style="text-align:center"><button class="btn" onclick="markDone('p5');show('p6')">Задание выполнено ✓</button></div>
+</section>

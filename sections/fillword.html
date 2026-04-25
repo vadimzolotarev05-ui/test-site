@@ -1,0 +1,31 @@
+﻿<section id="fillword" class="section">
+  <h2 class="section-title">✏️ Вставь пропущенное слово</h2>
+  <p style="color:var(--muted);font-size:.9rem;margin-bottom:20px;">Прочитай предложение и выбери подходящее слово вместо пропуска.</p>
+
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;">
+    <div class="flash-stat"><div class="fs-num" id="fw-correct" style="color:#22c55e">0</div><div class="fs-label">Верно</div></div>
+    <div class="flash-stat"><div class="fs-num" id="fw-wrong" style="color:#dc3545">0</div><div class="fs-label">Ошибок</div></div>
+    <div class="flash-stat"><div class="fs-num" id="fw-left">0</div><div class="fs-label">Осталось</div></div>
+  </div>
+
+  <div class="flash-progress-wrap" style="margin-bottom:20px;"><div class="flash-progress-fill" id="fw-prog" style="width:0%"></div></div>
+
+  <div id="fw-game">
+    <div class="quiz-wrap" style="padding:28px;">
+      <p id="fw-sentence" style="font-size:1.1rem;line-height:1.8;text-align:center;margin-bottom:24px;min-height:60px;">—</p>
+      <div id="fw-options" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;"></div>
+      <div id="fw-feedback" style="text-align:center;margin-top:16px;font-weight:700;font-size:1rem;min-height:28px;"></div>
+    </div>
+  </div>
+
+  <div id="fw-done" style="display:none;text-align:center;padding:30px;">
+    <div style="font-size:3rem;margin-bottom:12px;">✅</div>
+    <h3 style="color:var(--accent2);font-size:1.4rem;margin-bottom:8px;">Все задания выполнены!</h3>
+    <p id="fw-done-msg" style="color:var(--muted);margin-bottom:20px;"></p>
+    <button class="btn" onclick="initFillWord()">🔄 Начать заново</button>
+  </div>
+
+  <div style="text-align:center;margin-top:20px;">
+    <button class="btn secondary" onclick="show('trainers')">← К тренажёрам</button>
+  </div>
+</section>
